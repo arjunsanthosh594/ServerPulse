@@ -1,0 +1,66 @@
+/* ==========================================================================
+   ServerPulse Design Tokens — Dark Infrastructure Monitoring Theme
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #0b1120;
+  --bg-shell: #111827;
+  --bg-surface: #1e293b;
+  --bg-surface-elevated: #263449;
+  --bg-surface-hover: #2d3d56;
+  --bg-input: #0f172a;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --border-accent: rgba(59, 130, 246, 0.55);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Primary Blue Accent */
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-primary-soft: rgba(59, 130, 246, 0.16);
+  --accent-sky: #38bdf8;
+  --accent-indigo: #818cf8;
+
+  /* Semantic Status Colors */
+  --status-green: #22c55e;
+  --status-green-soft: rgba(34, 197, 94, 0.14);
+  --status-green-border: rgba(34, 197, 94, 0.34);
+
+  --status-amber: #f59e0b;
+  --status-amber-soft: rgba(245, 158, 11, 0.14);
+  --status-amber-border: rgba(245, 158, 11, 0.34);
+
+  --status-red: #ef4444;
+  --status-red-soft: rgba(239, 68, 68, 0.14);
+  --status-red-border: rgba(239, 68, 68, 0.34);
+
+  --status-muted: #94a3b8;
+  --status-muted-soft: rgba(148, 163, 184, 0.12);
+  --status-muted-border: rgba(148, 163, 184, 0.24);
+
+  /* Layout Dimensions */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 76px;
+  --topbar-height: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Transitions */
+  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.45), 0 8px 24px rgba(2, 6, 23, 0.25);
+  --shadow-drawer: 0 20px 50px rgba(2, 6, 23, 0.7);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}

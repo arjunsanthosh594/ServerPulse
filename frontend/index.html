@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServerPulse — Cloud Server Monitoring</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <a href="#/overview" class="brand" aria-label="ServerPulse Home">
+          <div class="brand-mark">
+            <i data-lucide="activity"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ServerPulse</span>
+            <span class="brand-sub">Infrastructure Telemetry</span>
+          </div>
+        </a>
+
+        <button
+          id="sidebar-collapse-btn"
+          class="sidebar-collapse-btn"
+          type="button"
+          aria-label="Collapse sidebar"
+          aria-expanded="true"
+          title="Toggle sidebar"
+        >
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Monitoring</div>
+
+        <a href="#/overview" class="nav-item active" data-route="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Overview</span>
+        </a>
+
+        <a href="#/performance" class="nav-item" data-route="performance">
+          <i data-lucide="cpu"></i>
+          <span class="nav-label">Performance</span>
+        </a>
+
+        <a href="#/processes" class="nav-item" data-route="processes">
+          <i data-lucide="list-tree"></i>
+          <span class="nav-label">Processes</span>
+        </a>
+
+        <a href="#/services" class="nav-item" data-route="services">
+          <i data-lucide="server-cog"></i>
+          <span class="nav-label">Services</span>
+        </a>
+
+        <a href="#/alerts" class="nav-item" data-route="alerts">
+          <i data-lucide="bell-ring"></i>
+          <span class="nav-label">Alerts</span>
+          <span id="nav-alert-badge" class="nav-badge hidden">0</span>
+        </a>
+
+        <a href="#/system" class="nav-item" data-route="system">
+          <i data-lucide="info"></i>
+          <span class="nav-label">System Information</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-meta-row">
+          <span>Application Version</span>
+          <span id="sidebar-app-version" class="mono">v1.0.0</span>
+        </div>
+        <div class="sidebar-readonly-pill">
+          <i data-lucide="shield-check"></i>
+          <span>Read-Only Telemetry</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+
+          <div class="page-heading">
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Real-time host health and resource utilization</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="server-status-pill" class="status-pill" title="Monitored Server Status">
+            <span class="status-dot"></span>
+            <span id="server-status-text">Checking...</span>
+          </div>
+
+          <div id="api-status-pill" class="status-pill" title="Monitoring API Connection Status">
+            <span class="status-dot"></span>
+            <span id="api-status-text">API: Connecting</span>
+          </div>
+
+          <div class="topbar-timestamp" title="Last updated timestamp">
+            <i data-lucide="clock"></i>
+            <span id="last-updated-text">Updated: --:--:--</span>
+          </div>
+
+          <button id="polling-toggle-btn" class="btn" type="button" title="Pause or resume 5s auto-refresh">
+            <i data-lucide="pause"></i>
+            <span id="polling-toggle-text">5s Live</span>
+          </button>
+
+          <button id="manual-refresh-btn" class="btn btn-primary" type="button" title="Refresh metrics now">
+            <i data-lucide="refresh-cw"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Connection / Telemetry Status Banner -->
+        <div id="connection-banner" class="connection-banner hidden" role="status" aria-live="polite">
+          <div class="banner-body">
+            <i data-lucide="alert-triangle"></i>
+            <div>
+              <div id="banner-title" class="banner-title">Monitoring Telemetry Unavailable</div>
+              <div id="banner-desc" class="banner-desc">
+                Waiting for live metrics from the monitoring API. Placeholder or simulated data is disabled.
+              </div>
+            </div>
+          </div>
+          <button id="banner-retry-btn" class="btn" type="button">
+            <i data-lucide="rotate-cw"></i>
+            <span>Retry Now</span>
+          </button>
+        </div>
+
+        <!-- Active Page Mount -->
+        <div id="view-root" class="view-container" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/chart.umd.min.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
