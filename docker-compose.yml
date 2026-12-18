@@ -1,0 +1,18 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: serverpulse_frontend
+    ports:
+      - "8222:80"
+
+  server:
+    build: ./server
+    container_name: serverpulse_server
+    ports:
+      - "3001:3001"
+
+  agent:
+    build: ./agent
+    container_name: serverpulse_agent
+    ports:
+      - "5000:5000"
